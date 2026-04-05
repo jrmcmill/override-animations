@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACC Override Animation Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="selector-panel" aria-label="Override selector panel">
+      <header class="panel-header">
+        <p class="eyebrow">Poster Companion</p>
+        <h1>ACC Override Animations</h1>
+        <p class="subhead">Select an override reason to watch a consistent looping replay of truck behavior around the intervention moment.</p>
+      </header>
+
+      <div class="panel-controls">
+        <label for="reasonSelect">Quick select</label>
+        <select id="reasonSelect" name="reasonSelect" aria-label="Select override reason"></select>
+      </div>
+
+      <section>
+        <h2>Throttle Overrides</h2>
+        <div id="throttleReasonList" class="reason-list" role="list"></div>
+      </section>
+
+      <section>
+        <h2>Braking Overrides</h2>
+        <div id="brakeReasonList" class="reason-list" role="list"></div>
+      </section>
+    </aside>
+
+    <main class="viz-panel">
+      <section class="canvas-card">
+        <div class="canvas-head">
+          <div>
+            <p class="eyebrow">Scenario</p>
+            <h2 id="activeReasonTitle">Loading...</h2>
+          </div>
+          <button id="pauseButton" type="button" class="ghost-btn" aria-pressed="false">Pause</button>
+        </div>
+        <p id="activeReasonSummary" class="reason-summary"></p>
+
+        <div class="canvas-wrap">
+          <canvas id="sceneCanvas" width="960" height="460" aria-label="Animated truck and traffic scene"></canvas>
+        </div>
+
+        <div id="keyPoints" class="key-points"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
